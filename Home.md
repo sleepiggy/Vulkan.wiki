@@ -1,1 +1,1 @@
-🚫 Project 를 private 으로 만들 경우 wiki 가 disable 됨. (삭제 되는지는 모르겠음?) 
+🚫 Project 를 private 으로 만들 경우 wiki 가 disable 됨. (삭제 되는지 않음) 
