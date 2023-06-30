@@ -102,5 +102,42 @@ Void main() {
 outColor = vec4(1.0, 0.0, 0.0, 1.0); 
 }`
 
+Vertex 별 다른색
+- Vertex shader
+`vec3 colors[3] = vec3[](
+Vec3(1.0, 0.0, 0.0),
+Vec3(0.0, 1.0, 0.0),
+Vec3(0.0, 0.0, 1.0));
 
-₩
+Layout(location = 0) out vec3 fragColor;
+
+Void main(){
+Gl_Position = vec4(positions[gl_VertexIndex], 0.0, 1.0);
+FragColor = colors[gl_VertexIndex];`
+
+- Frag shader
+`layout(location = 0) in vec3 fragColor;
+
+Void main() {
+OutColor = vec4(fragColor, 1.0);
+}` 
+
+Input의 이름은 같지 않아도 됨. Location 으로 연결될 것
+
+
+### Shader stage creation
+VkShaderModule 은 생성하였다고 가정.
+VkShaderModule 은 그냥  bytecode buffer 를 가진 dump wrapper일 뿐이다.
+이를 pipeline과 연결해 주는게 VkPipelineShaderStageCreateInfo 
+
+//Vertex,fragment info 만드는 방법
+
+
+
+## Fixed Functions
+GL 에는  default 값이 있었지만 지금은 없어서 직접 모두 명시해야 함. Ex) viewport size, blend option
+
+### Vertex input
+Vertex shader 로 들어가는 vertex data 의 format 기술
+- Bindings 
+- Attribute descriptions 
