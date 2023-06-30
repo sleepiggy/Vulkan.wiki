@@ -49,7 +49,24 @@ Blend 동작 변경이나 shader 변경, bind된 framebuffer 변경 등을 위�
 ### Optional shader
 Tesselation, Geometry, Fragment shader등을 아예 disable  도 가능
 
+## Shader Modules
+### Overiview
+OpenGL의 human-readable 포맷과는 다르게 SPIR-V는 byte code 로 작성
+왜? Shader code 를 Native code로 만들어주는 Compiler 가 단순해짐. 
+따라서 vendor 에 따라 동작이 달라질 가능성이 적음.
 
+GLSL -> SPIR-V 로 바꿔주는 vendor-independent 한 컴파일러(glslangValidator.exe)를 제공함
+Pre-compile / runtime compile 가능하지만 당연히 pre-compile 추천
 
+### Vertex shader
+모든 vertex 에 대해 수행되는 동작
+Input : World 좌표계에서의 정점 위치, color, texture 좌표, 법선 좌표 등
+Output : Normalized 된 좌표에서의 최종 위치
+Passing (Fragment shader로 전달): Color, Texture 좌표 
 
+Y가 역전된 좌표계를 가짐
 
+//좌표계 그림
+//쉐이더 코드
+
+₩₩₩ dfwef
