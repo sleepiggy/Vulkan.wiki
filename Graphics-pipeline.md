@@ -67,6 +67,40 @@ Passing (Fragment shader로 전달): Color, Texture 좌표
 Y가 역전된 좌표계를 가짐
 
 //좌표계 그림
-//쉐이더 코드
+//삼각형
 
-₩₩₩ dfwef
+`#version 450
+#extension GL_ARB_seperate_shader_objects : enable
+
+Out gl_PerVertex {
+    Vec4 gl_Position;
+};
+
+Vec2 positions[3] = vec2[] (
+Vec2(0.0, -0.5),
+Vec2(0.5, 0.5),
+Vec2(-0.5, 0.5)
+);
+
+Void main() {
+   gl_Position = vec4(positions[gl_VertexIndex], 0.0, 1.0);
+}
+`
+gl_Position 이 output
+gl_VertexIndex가 input
+
+### Fragment shader
+Color에 대해 built-in variable이 없음. 직접 명시해 주어야 함
+
+빨간색만
+`#version 450
+#extension GL_ARB_seperate_shader_objects : enable
+
+layout(location = 0) out vec4 outColor;
+
+Void main() {
+outColor = vec4(1.0, 0.0, 0.0, 1.0); 
+}`
+
+
+₩
