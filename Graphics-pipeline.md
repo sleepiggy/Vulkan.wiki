@@ -28,5 +28,28 @@ Depth testing에 의해 가져진것도 잘라버림
 보간된 vertex shader 의 값과 매칭되도록 보간된 texture  좌표나 light normal 등이 포함됨
 
 - Color blending 
+Framebuffer 의 동일한 pixel 로 맵핑 하려고 하는 fragment 들을 블렌딩 한다.
+Over write/ add / blend 등등이 가능
+
+
+### Fixed-function stage
+Input assembler, Rasterization, Color blending
+파라미터로 약간의 동작 변경 가능하나 작동하는 방식은 미리 정의되어 있음
+
+### Programmable stage
+원하는 동작을 위해 code 를 작성해서 실행시킬 수 있음
+여러 program 들은 병렬적으로 동작할 수 있음
+
+### glBlendFunc?
+기존의 API는  glBlendFunc() 같은 함수로 동작을 바로바로 바꿀 수 있었지만 Vulkan 은 안됨. 기본적으로 immutable!
+Blend 동작 변경이나 shader 변경, bind된 framebuffer 변경 등을 위해서는 pipeline  을 처음부터 다시 재생성 해야 함
+즉 렌더링 하려는 모든 조합에 대해 pipeline을 생성해 두어야 한다는 말임
+하지만 이를 통해 driver는 최적화 여지가 많아지는 이점이 있음
+
+### Optional shader
+Tesselation, Geometry, Fragment shader등을 아예 disable  도 가능
+
+
+
 
 
