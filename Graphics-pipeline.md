@@ -1,7 +1,7 @@
-###Graphics Pipeline?
+### Graphics Pipeline?
 정점과 텍스쳐를 렌더타겟에 표현하기 위한 모든 sequence 의 집합
 
-###Stages
+### Stages
 - Input Assembler
 유저가 작성한 buffer 로 부터 vertex data를 모으는 과정. Index buffer를 포함할 수 있음
 
