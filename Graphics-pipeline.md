@@ -141,3 +141,42 @@ GL 에는  default 값이 있었지만 지금은 없어서 직접 모두 명시�
 Vertex shader 로 들어가는 vertex data 의 format 기술
 - Bindings 
 - Attribute descriptions 
+
+
+### Color blending
+VkPipelineColorBlendStateCreateInfo 를 사용하게 되면 모든 FB에 적용됨
+logicOpEnable를 VK_TRUE로 하게되면 logicOp에 설정한대로 블렌딩이 됨
+이 경우 모든 Attachment 의 속성들은 disable 됨
+
+### Dynamic state
+viewport size, line width, blend constant 등 렌더타임에 실시간으로 변경 가능한 값들을 명시 
+
+### Pipeline Layout
+uniform, push constant 값을 설정
+
+## RenderPass
+buffer attachment 관리. color/depth, stencil 등
+subpass 는 언제쓰나?
+subpass.pColorAttachments에 들어간 array는 fragment shader에서 직접 index 로 쓰인다.
+outColor 가 된단말.
+1. attachment 만들기
+2. 1을 ref하는. subpass 만들기
+3. renderpass 만들기
+
+## Conclusion
+base pipeline 은 parent. 거기서 일부만 다른것 derivation 가능
+여러 pipeline 한번에 생성 가능
+VkPipelineCache 로 data 를 store/reuse 가능. pipeline 생성 시간 줄임
+
+
+## Framebuffer
+attachment는 생성했지만 실제 FB는 없음. FB는 VkImageView를 ref 함
+swapchain의 버퍼 갯수만큼 FB를 생성해야 함. 
+pipeline 생성후에 생성함 왜? 그냥 swap chain 생성할 때 하면 안되나? 
+attachment 랑 붙어야 해서? 
+attachment, renderpass, swap chain, frame buffer 의 관계? 
+https://vulkan.lunarg.com/doc/view/latest/windows/tutorial/html/12-init_frame_buffers.html
+
+
+## Framebuffer
+
