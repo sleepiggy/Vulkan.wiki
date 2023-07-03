@@ -176,7 +176,4 @@ pipeline 생성후에 생성함 왜? 그냥 swap chain 생성할 때 하면 안�
 attachment 랑 붙어야 해서? 
 attachment, renderpass, swap chain, frame buffer 의 관계? 
 https://vulkan.lunarg.com/doc/view/latest/windows/tutorial/html/12-init_frame_buffers.html
-
-
-## Framebuffer
-
+https://www.saschawillems.de/blog/2018/07/19/vulkan-input-attachments-and-sub-passes/
